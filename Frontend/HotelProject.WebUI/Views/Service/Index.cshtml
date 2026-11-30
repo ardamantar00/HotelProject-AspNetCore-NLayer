@@ -1,0 +1,30 @@
+﻿
+@model List<ResultServiceDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+<table class="table table-bordered">
+    <tr>
+        <th>#</th>
+        <th>Hizmet Adı</th>
+        <th>Hizmet İcon</th>
+        <th>Hizmet Açıklama</th>
+        <th>Güncelle</th>
+        <th>Detaylar</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.ServiceID</td>
+            <td>@item.Title</td>
+            <td>@item.ServiceIcon</td>
+            <td>@item.Description</td>
+            <td><a asp-action="DeleteService" asp-controller="Service" asp-route-id="@item.ServiceID" class="btn btn-danger">Sil</a></td>
+            <td><a asp-action="UpdateService" asp-controller="Service" asp-route-id="@item.ServiceID" class="btn btn-success">Güncelle</a></td>
+            <td><a href="#" class="btn btn-dark">Detaylar</a></td>
+        </tr>
+    }
+</table>
+<a asp-action="AddService" class="btn mb-1 btn-rounded btn-outline-info">Yeni hizmet Girişi</a>   

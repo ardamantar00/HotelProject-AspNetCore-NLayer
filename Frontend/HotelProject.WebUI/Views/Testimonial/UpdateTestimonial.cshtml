@@ -1,0 +1,20 @@
+﻿@model UpdateTestimonialViewModel
+@{
+    ViewData["Title"] = "UpdateTestimonial";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<h1>UpdateTestimonial</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="TestimonialID" />
+    <label>Referans Adı</label>
+    <input type="text" asp-for="Name" class="form-control" />
+    <label>Referans Ünvanı</label>
+    <input type="text" asp-for="Title" class="form-control" />
+    <label>Referans Açıklama  </label>
+    <input type="text" asp-for="Description" class="form-control" />
+    <label>Referans Görseli</label>
+    <input type="text" asp-for="Image" class="form-control" />
+    <button class="btn mt-2 btn-outline-success">Referans Güncelle</button>
+</form>

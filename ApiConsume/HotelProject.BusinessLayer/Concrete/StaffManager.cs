@@ -16,7 +16,7 @@ namespace HotelProject.BusinessLayer.Concrete
         {
             _staffDal = staffDal;
         }
-        public List<Staff> GetList()
+        public List<Staff> TGetList()
         {
             return _staffDal.GetList();
         }
@@ -33,7 +33,7 @@ namespace HotelProject.BusinessLayer.Concrete
 
         public void TInsert(Staff t)
         {
-            _staffDal.Insert(t);
+             _staffDal.Insert(t);
         }
 
         public void TUpdate(Staff t)

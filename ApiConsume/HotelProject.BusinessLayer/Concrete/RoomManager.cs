@@ -16,7 +16,7 @@ namespace HotelProject.BusinessLayer.Concrete
         {
             _roomDal = roomDal;
         }
-        public List<Room> GetList()
+        public List<Room> TGetList()
         {
             return _roomDal.GetList();
         }
@@ -31,9 +31,11 @@ namespace HotelProject.BusinessLayer.Concrete
             return _roomDal.GetByID(id);
         }
 
+       
+
         public void TInsert(Room t)
         {
-            _roomDal.Update(t);
+            _roomDal.Insert(t);
         }
 
         public void TUpdate(Room t)

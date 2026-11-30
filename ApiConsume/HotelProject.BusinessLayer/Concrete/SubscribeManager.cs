@@ -16,7 +16,7 @@ namespace HotelProject.BusinessLayer.Concrete
         {
             _subscribeDal = subscribeDal;
         }
-        public List<Subscribe> GetList()
+        public List<Subscribe> TGetList()
         {
             return _subscribeDal.GetList();
         }

@@ -16,7 +16,7 @@ namespace HotelProject.BusinessLayer.Concrete
         {
             _testimonialDal = testimonialDal;
         }
-        public List<Testimonial> GetList()
+        public List<Testimonial> TGetList()
         {
             return _testimonialDal.GetList();
         }

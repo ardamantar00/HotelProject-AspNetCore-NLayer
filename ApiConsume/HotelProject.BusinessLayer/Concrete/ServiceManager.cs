@@ -16,7 +16,7 @@ namespace HotelProject.BusinessLayer.Concrete
         {
             _serviceDal = serviceDal;
         }
-        public List<Service> GetList()
+        public List<Service> TGetList()
         {
            return _serviceDal.GetList();
         }
