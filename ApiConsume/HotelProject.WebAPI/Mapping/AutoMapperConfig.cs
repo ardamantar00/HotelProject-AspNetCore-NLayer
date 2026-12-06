@@ -11,6 +11,7 @@ namespace HotelProject.WebAPI.Mapping
         {
             CreateMap<RoomAddDto, Room>().ReverseMap();
             CreateMap<RoomUpdateDto, Room>().ReverseMap();
+            
         }
     }
 }

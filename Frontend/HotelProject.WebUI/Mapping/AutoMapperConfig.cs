@@ -1,8 +1,13 @@
 ﻿using AutoMapper;
 using HotelProject.EntityLayer.Concrete;
+using HotelProject.WebUI.Dtos.AboutDto;
 using HotelProject.WebUI.Dtos.LoginDto;
+using HotelProject.WebUI.Dtos.NewsletterDto;
 using HotelProject.WebUI.Dtos.RegisterDto;
+using HotelProject.WebUI.Dtos.Room;
 using HotelProject.WebUI.Dtos.ServiceDto;
+using HotelProject.WebUI.Dtos.StaffDto;
+using HotelProject.WebUI.Dtos.TestimonialDto;
 
 namespace HotelProject.WebUI.Mapping
 {
@@ -15,6 +20,20 @@ namespace HotelProject.WebUI.Mapping
             CreateMap<UpdateServiceDto, Service>().ReverseMap();
             CreateMap<CreateNewUserDto, AppUser>().ReverseMap();
             CreateMap<LoginUserDto,AppUser>().ReverseMap();
+            CreateMap<ResultRoomDto,Room>().ReverseMap();
+            CreateMap<UpdateRoomDto,Room>().ReverseMap();
+            CreateMap<CreateRoomDto,Room>().ReverseMap();
+            CreateMap<ResultAboutDto,About>().ReverseMap();
+            CreateMap<UpdateRoomDto,About>().ReverseMap();
+            CreateMap<CreateAboutDto,About>().ReverseMap();;
+            CreateMap<CreateTestimonialDto,Testimonial>().ReverseMap();
+            CreateMap<ResultTestimonialDto,Testimonial>().ReverseMap();
+            CreateMap<UpdateTestimonialDto,Testimonial>().ReverseMap();
+            CreateMap<CreateStaffDto, Staff>().ReverseMap();
+            CreateMap<ResultStaffDto, Staff>().ReverseMap();
+            CreateMap<UpdateStaffDto, Staff>().ReverseMap();
+            CreateMap<CreateNewsletterDto,Subscribe>().ReverseMap();
+
 
         }
     }

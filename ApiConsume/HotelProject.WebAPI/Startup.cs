@@ -46,7 +46,11 @@ namespace HotelProject.WebAPI
 
             services.AddScoped<ISubscribeDal,EfSubscribeDal>();
             services.AddScoped<ISubscribeService ,SubscribeManager>();
-            services.AddAutoMapper(typeof(AutoMapperConfig));
+
+            services.AddScoped<IAboutDal,EfAboutDal>();
+            services.AddScoped<IAboutService, AboutManager>();
+
+            services.AddAutoMapper(cfg => { }, typeof(AutoMapperConfig));
             ;
             services.AddCors(opt =>
             {

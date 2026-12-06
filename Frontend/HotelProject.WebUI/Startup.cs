@@ -29,7 +29,7 @@ namespace HotelProject.WebUI
             services.AddDbContext<Context>();
             services.AddHttpClient();
             services.AddControllersWithViews();
-            services.AddAutoMapper(typeof(AutoMapperConfig));
+            services.AddAutoMapper(cfg => { }, typeof(AutoMapperConfig));
             services.AddIdentity<AppUser,AppRole>().AddEntityFrameworkStores<Context>();
         }
 
