@@ -41,7 +41,8 @@ namespace HotelProject.WebAPI.Controllers
         public IActionResult DeleteAbout(int id)
         {
             var values = _aboutService.TGetByID(id);
-            _aboutService.TGetByID(id);
+            if (values == null) return NotFound();
+            _aboutService.TDelete(values);
             return Ok();
         }
         [HttpGet("{id}")]

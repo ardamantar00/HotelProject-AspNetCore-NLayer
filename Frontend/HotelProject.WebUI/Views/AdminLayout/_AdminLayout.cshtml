@@ -6,28 +6,18 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>API Otel Admin Panel</title>
-    <!-- Favicon icon -->
-    <link rel="icon" type="image/png" sizes="16x16" href="~/adminweb/images/favicon.png">
-    <!-- Custom Stylesheet -->
-    <link href="~/adminweb/css/style.css" rel="stylesheet">
-
-</head>
+<partial name="~/Views/AdminLayout/HeadPartial.cshtml" />
 
 <body>
 
     <!--*******************
         Preloader start
     ********************-->
-    <partial name = "~/Views/AdminLayout/PreloaderPartial.cshtml"/>
+    <partial name="~/Views/AdminLayout/PreloaderPartial.cshtml" />
     <div id="main-wrapper">
-        <partial name="~/Views/AdminLayout/HeadPartial.cshtml"/>
-        <partial name="~/Views/AdminLayout/NavHeaderPartial.cshtml"/>
-        <partial name="~/Views/AdminLayout/SideBarPartial.cshtml"/>
+        <partial name="~/Views/AdminLayout/NavHeaderPartial.cshtml" />
+        <partial name="~/Views/AdminLayout/HeaderPartial.cshtml" />
+        <partial name="~/Views/AdminLayout/SideBarPartial.cshtml" />
         <div class="content-body">
 
             <div class="row page-titles mx-0">

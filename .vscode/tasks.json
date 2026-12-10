@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "View in Browser",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$f = '${file}' -replace '\\\\','/'; if ($f -match '/Areas/([^/]+)/Views/([^/]+)/([^/]+)\\.cshtml$') { $url = \"http://localhost:5000/$($matches[1])/$($matches[2])/$($matches[3])\" } elseif ($f -match '/Views/([^/]+)/([^/]+)\\.cshtml$' -and $matches[1] -ne 'Shared') { $url = \"http://localhost:5000/$($matches[1])/$($matches[2])\" } elseif ($f -match '/wwwroot/(.+)$') { $url = \"http://localhost:5000/$($matches[1])\" } else { $url = 'http://localhost:5000' }; Start-Process $url"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "echo": false,
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": false
+      }
+    },
+    {
+      "label": "Watch WebAPI",
+      "type": "shell",
+      "command": "dotnet watch run --project ApiConsume/HotelProject.WebAPI",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Watch WebUI",
+      "type": "shell",
+      "command": "dotnet watch run --project Frontend/HotelProject.WebUI",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Watch All (WebAPI + WebUI)",
+      "dependsOn": [
+        "Watch WebAPI",
+        "Watch WebUI"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}

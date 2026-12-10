@@ -9,6 +9,10 @@ namespace HotelProject.WebUI.Controllers
             return View();
         }
 
+        public PartialViewResult HeadPartial()
+        {
+            return PartialView();
+        }
         public PartialViewResult PreloaderPartial()
         {
             return PartialView();
@@ -17,7 +21,7 @@ namespace HotelProject.WebUI.Controllers
         {
             return PartialView();
         }
-        public PartialViewResult HeadPartial()
+        public PartialViewResult HeaderPartial()
         {
             return PartialView();
         }

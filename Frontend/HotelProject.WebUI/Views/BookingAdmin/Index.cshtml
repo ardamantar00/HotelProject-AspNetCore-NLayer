@@ -1,0 +1,55 @@
+﻿@model List<ResultBookingDto>
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+    int count = 0;
+}
+
+<div class="card-title">
+    <h4>Rezervasyonlar</h4>
+</div>
+<div class="table-responsive">
+    <table class="table table-hover verticle-middle">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Misafir</th>
+                <th scope="col">Giriş Tarihi</th>
+                <th scope="col">Çıkış Tarihi</th>
+                <th scope="col">Durum</th>
+                <th scope="col">Onayla</th>
+                <th scope="col">İptal Et</th>
+                <th scope="col">Beklet</th>
+                <th scope="col">Güncelle</th>
+                <th scope="col">Detaylar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                count++;
+                var badgeClass = item.Status switch
+                {
+                    "Onaylandı" => "badge-success",
+                    "İptal Edildi" => "badge-danger",
+                    "Müşteri Aranacak" or "Beklemede" => "badge-warning",
+                    _ => "badge-primary"
+                };
+                <tr>
+                    <th>@count</th>
+                    <td>@item.Name</td>
+                    <td>@item.Checkin.ToString("dd.MM.yyyy")</td>
+                    <td>@item.Checkout.ToString("dd.MM.yyyy")</td>
+                    <td><span class="badge @badgeClass px-2">@item.Status</span></td>
+                    <td><a href="#" class="btn btn-outline-primary btn-sm">Onayla</a></td>
+                    <td><a href="#" class="btn btn-outline-danger btn-sm">İptal Et</a></td>
+                    <td><a href="#" class="btn btn-outline-warning btn-sm">Beklet</a></td>
+                    <td><a href="#" class="btn btn-outline-info btn-sm">Güncelle</a></td>
+                    <td><a href="#" class="btn btn-outline-dark btn-sm">Detaylar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
