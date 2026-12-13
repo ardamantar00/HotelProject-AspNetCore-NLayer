@@ -24,7 +24,7 @@ namespace HotelProject.WebAPI.Controllers
         {
             _roomService.TInsert(room);
             return Ok();
-        
+
         }
         [HttpPut]
         public IActionResult UpdateRoom(Room room)
@@ -32,11 +32,11 @@ namespace HotelProject.WebAPI.Controllers
             _roomService.TUpdate(room);
             return Ok();
         }
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public IActionResult DeleteRoom(int id)
         {
             var values = _roomService.TGetByID(id);
-            _roomService.TGetByID(id);
+            _roomService.TDelete(values);
             return Ok();
         }
         [HttpGet("{id}")]

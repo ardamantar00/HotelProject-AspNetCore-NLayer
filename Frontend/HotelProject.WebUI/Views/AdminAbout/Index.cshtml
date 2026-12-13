@@ -1,0 +1,35 @@
+﻿@model List<ResultAboutDto>
+@{
+    ViewData["Title"] = "Hakkında";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="card-title">
+    <h4>Hakkında</h4>
+</div>
+<div class="table-responsive">
+    <table class="table table-hover verticle-middle">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Başlık 1 </th>
+                <th scope="col">Başlık 2</th>
+                <th scope="col">Güncelle</th>
+               
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <th>@item.AboutID</th>
+                    <td>@item.Title1</td>
+                    <td>@item.Title2</td>
+                    <td><a asp-controller = "AdminAbout" asp-action="UpdateAbout" asp-route-id=@item.AboutID class="btn btn-outline-info btn-sm">Güncelle</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+

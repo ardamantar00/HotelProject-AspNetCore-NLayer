@@ -53,6 +53,9 @@ namespace HotelProject.WebAPI
             services.AddScoped<IBookingDal, EfBookingDal>();
             services.AddScoped<IBookingService, BookingManager>();
 
+            services.AddScoped<IContactDal, EfContactDal>();
+            services.AddScoped<IContactService, ContactManager>();
+
             services.AddAutoMapper(cfg => { }, typeof(AutoMapperConfig));
             ;
             services.AddCors(opt =>

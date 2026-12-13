@@ -1,0 +1,46 @@
+﻿@model List<ResultRoomDto>
+@{
+    ViewData["Title"] = "Odalar";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="card-title">
+    <h4>Odalar</h4>
+</div>
+<div class="table-responsive">
+    <table class="table table-hover verticle-middle">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Oda Numarası</th>
+                <th scope="col">Fiyat</th>
+                <th scope="col">Başlık</th>
+                <th scope="col">Açıklama</th>
+                <th scope="col">Yatak Sayısı</th>
+                <th scope="col">Banyo Sayısı</th>
+                <th scope="col">İşlemler</th>
+              
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.RoomID</td>
+                    <td>@item.RoomNumber</td>
+                    <td>@item.Price</td>
+                    <th>@item.Title</th>
+                    <td>@item.Description</td>
+                    <td>@item.BedCount</td>
+                    <td>@item.BathCount</td>
+                    <td><a asp-controller = "AdminRoom" asp-action="UpdateRoom" asp-route-id= "@item.RoomID" class="btn btn-outline-info btn-sm">Güncelle</a></td>
+                    <td><a asp-controller = "AdminRoom" asp-action="DeleteRoom" asp-route-id= "@item.RoomID" class="btn btn-outline-warning btn-sm">Sil</a></td>
+                    
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="AddRoom" class="btn mb-1 btn-rounded btn-outline-info">Yeni Oda Girişi</a>    
+</div>
+
+

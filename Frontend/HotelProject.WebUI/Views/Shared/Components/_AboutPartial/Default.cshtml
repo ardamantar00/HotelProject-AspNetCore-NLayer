@@ -1,12 +1,12 @@
-@model List<ResultAboutDto>
+ï»¿@model List<ResultAboutDto>
 @foreach (var item in Model)
 
 {
-    <div class="container-xxl py-5">
+    <div id="about" class="container-xxl py-5">
         <div class="container">
             <div class="row g-5 align-items-center">
                 <div class="col-lg-6">
-                    <h6 class="section-title text-start text-primary text-uppercase">Hakkýmýzda</h6>
+                    <h6 class="section-title text-start text-primary text-uppercase">HakkÄ±mÄ±zda</h6>
                     <h1 class="mb-4">@item.Title1 <span class="text-primary text-uppercase">@item.Title2</span></h1>
                     <p class="mb-4">@item.Content</p>
                     <div class="row g-3 pb-4">
@@ -33,12 +33,12 @@
                                 <div class="border rounded text-center p-4">
                                     <i class="fa fa-users fa-2x text-primary mb-2"></i>
                                     <h2 class="mb-1" data-toggle="counter-up">@item.CustomerCount</h2>
-                                    <p class="mb-0">Müþteriler</p>
+                                    <p class="mb-0">MÃ¼ÅŸteriler</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <a class="btn btn-primary py-3 px-5 mt-2" href="">Daha Fazlasý</a>
+                    <a class="btn btn-primary py-3 px-5 mt-2" href="/Default/Index/#services">Daha FazlasÄ±</a>
                 </div>
                 <div class="col-lg-6">
                     <div class="row g-3">

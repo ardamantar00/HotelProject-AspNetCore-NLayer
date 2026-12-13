@@ -26,7 +26,7 @@ namespace HotelProject.WebAPI.Controllers
             _bookingService.TInsert(booking);
             return Ok();
         }
-
+        [HttpPut]
         public IActionResult UpdateBooking(Booking booking)
         {
             _bookingService.TUpdate(booking);
