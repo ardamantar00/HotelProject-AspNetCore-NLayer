@@ -29,13 +29,13 @@ namespace HotelProject.WebAPI.Controllers
             return Ok();
         }
         [HttpPut]
-        public IActionResult UpdateBooking(Contact contact)
+        public IActionResult UpdateContact(Contact contact)
         {
             _contactService.TUpdate(contact);
             return Ok();
         }
         [HttpDelete]
-        public IActionResult DeleteBooking(int id)
+        public IActionResult DeleteContact(int id)
         {
             var values = _contactService.TGetByID(id);
             if (values == null) return NotFound();
@@ -44,7 +44,7 @@ namespace HotelProject.WebAPI.Controllers
             return Ok();
         }
         [HttpGet("{id}")]
-        public IActionResult GetBooking(int id)
+        public IActionResult GetContact(int id)
         {
             var values = _contactService.TGetByID(id);
             if (values == null) return NotFound();

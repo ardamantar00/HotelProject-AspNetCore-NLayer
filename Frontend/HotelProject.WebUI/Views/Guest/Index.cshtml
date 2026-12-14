@@ -1,0 +1,39 @@
+@model List<ResultGuestDto>
+@{
+    ViewData["Title"] = "Misafirler";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+    int count = 0;
+}
+
+<div class="card-title">
+    <h4>Misafirler</h4>
+</div>
+<div class="table-responsive">
+    <table class="table table-hover verticle-middle">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Ad</th>
+                <th scope="col">Soyad</th>
+                <th scope="col">Şehir</th>
+                <th scope="col">Güncelle</th>
+                <th scope="col">Sil</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                count++;
+                <tr>
+                    <th>@count</th>
+                    <td>@item.Name</td>
+                    <td>@item.Surname</td>
+                    <td>@item.City</td>
+                    <td><a asp-controller="Guest" asp-action="UpdateGuest" asp-route-id="@item.GuestID" class="btn btn-outline-info btn-sm">Güncelle</a></td>
+                    <td><a asp-controller="Guest" asp-action="DeleteGuest" asp-route-id="@item.GuestID" class="btn btn-outline-warning btn-sm">Sil</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-controller="Guest" asp-action="AddGuest" class="btn mb-1 btn-rounded btn-outline-info">Yeni Misafir Girişi</a>
+</div>

@@ -1,6 +1,10 @@
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using HotelProject.DataAccessLayer.Concrete;
 using HotelProject.EntityLayer.Concrete;
+using HotelProject.WebUI.Dtos.GuestDto;
 using HotelProject.WebUI.Mapping;
+using HotelProject.WebUI.ValidationRules.GuestValidationRules;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Build.Experimental.BuildCheck;
@@ -28,7 +32,9 @@ namespace HotelProject.WebUI
         {
             services.AddDbContext<Context>();
             services.AddHttpClient();
-            services.AddControllersWithViews();
+            services.AddTransient<IValidator<CreateGuestDto>, CreateGuestValidator>();
+            services.AddTransient<IValidator<UpdateGuestDto>, UpdateGuestValidator>();
+            services.AddControllersWithViews().AddFluentValidation();
             services.AddAutoMapper(cfg => { }, typeof(AutoMapperConfig));
             services.AddIdentity<AppUser,AppRole>().AddEntityFrameworkStores<Context>();
         }
