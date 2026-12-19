@@ -2,8 +2,13 @@
     <div class="nk-nav-scroll">
         <ul class="metismenu" id="menu">
             <li>
+                <a asp-controller="Default" asp-action="Index" aria-expanded="false">
+                    <i class="icon-plane menu-icon"></i><span class="nav-text">Siteye Git</span>
+                </a>
+            </li>
+            <li>
                 <a asp-controller="Staff" asp-action="Index" aria-expanded="false">
-                    <i class="icon-notebook menu-icon"></i><span class="nav-text">Personelller</span>
+                    <i class="icon-notebook menu-icon"></i><span class="nav-text">Personeller</span>
                 </a>
             </li>
             <li>
@@ -17,13 +22,33 @@
                 </a>
             </li>
             <li>
+                <a asp-controller="AdminAbout" asp-action="Index" aria-expanded="false">
+                    <i class="icon-info menu-icon"></i><span class="nav-text">Hakkımızda</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="AdminRoom" asp-action="Index" aria-expanded="false">
+                    <i class="icon-home menu-icon"></i><span class="nav-text">Odalar</span>
+                </a>
+            </li>
+            <li>
                 <a asp-controller="Guest" asp-action="Index" aria-expanded="false">
                     <i class="icon-people menu-icon"></i><span class="nav-text">Misafirler</span>
                 </a>
             </li>
             <li>
+                <a asp-controller="BookingAdmin" asp-action="Index" aria-expanded="false">
+                    <i class="icon-calender menu-icon"></i><span class="nav-text">Rezervasyonlar</span>
+                </a>
+            </li>
+            <li>
                 <a asp-controller="AdminContact" asp-action="Inbox" aria-expanded="false">
                     <i class="icon-envelope menu-icon"></i><span class="nav-text">Mesajlar</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="AdminMail" asp-action="Index" aria-expanded="false">
+                    <i class="icon-paper-plane menu-icon"></i><span class="nav-text">Mail İşlemleri</span>
                 </a>
             </li>
         </ul>
