@@ -4,6 +4,7 @@ using HotelProject.DataAccessLayer.Repositories;
 using HotelProject.EntityLayer.Concrete;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace HotelProject.DataAccessLayer.EntityFramework
@@ -12,7 +13,12 @@ namespace HotelProject.DataAccessLayer.EntityFramework
     {
         public EfSendMessageDal(Context context) : base(context)
         {
+        }
 
+        public int GetSendMessageCount()
+        {
+            using var context = new Context();
+            return context.SendMessages.Count();
         }
     }
 }

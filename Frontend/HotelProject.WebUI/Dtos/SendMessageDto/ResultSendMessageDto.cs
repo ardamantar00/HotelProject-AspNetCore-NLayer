@@ -1,4 +1,6 @@
-﻿namespace HotelProject.WebUI.Dtos.SendMessageDto
+﻿using System;
+
+namespace HotelProject.WebUI.Dtos.SendMessageDto
 {
     public class ResultSendMessageDto
     {
@@ -10,5 +12,6 @@
         public string SenderMail { get; set; }
         public string Title { get; set; }
         public string Content { get; set; }
+        public DateTime Date { get; set; }
     }
 }

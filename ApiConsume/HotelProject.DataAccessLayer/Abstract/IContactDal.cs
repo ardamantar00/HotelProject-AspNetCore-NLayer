@@ -7,5 +7,6 @@ namespace HotelProject.DataAccessLayer.Abstract
 {
     public interface IContactDal:IGenericDal<Contact>
     {
+        int GetContactCount();
     }
 }

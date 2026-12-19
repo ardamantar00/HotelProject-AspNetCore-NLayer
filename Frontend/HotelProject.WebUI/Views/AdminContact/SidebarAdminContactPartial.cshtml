@@ -1,6 +1,155 @@
-<div class="mail-list mt-4">
-    <a href="email-inbox.html" class="list-group-item border-0 text-primary p-r-0"><i class="fa fa-inbox font-18 align-middle mr-2"></i> <b>Gelen Kutusu</b> <span class="badge badge-primary badge-sm float-right m-t-5">198</span> </a>
-    <a href="#" class="list-group-item border-0 p-r-0"><i class="fa fa-paper-plane font-18 align-middle mr-2"></i>Giden Kutusu</a>
-    <a href="#" class="list-group-item border-0 p-r-0"><i class="fa fa-star-o font-18 align-middle mr-2"></i>Önemli <span class="badge badge-danger badge-sm float-right m-t-5">47</span> </a>
-    <a href="#" class="list-group-item border-0 p-r-0"><i class="mdi mdi-file-document-box font-18 align-middle mr-2"></i>Çöp Kutusu</a>
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<style>
+    .email-left-box {
+        padding-right: 18px;
+        border-right: 1px solid #edf0f5;
+    }
+
+    .email-left-box > a.btn-primary {
+        border-radius: 8px;
+        padding: 11px 16px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        box-shadow: 0 4px 12px rgba(117, 113, 249, 0.28);
+        transition: all 0.2s ease;
+    }
+
+    .email-left-box > a.btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(117, 113, 249, 0.38);
+    }
+
+    .mail-sidebar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .mail-sidebar-item {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px !important;
+        border-radius: 8px !important;
+        color: #4b5563 !important;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none !important;
+        transition: all 0.18s ease;
+        background-color: transparent;
+    }
+
+    .mail-sidebar-item:hover {
+        background-color: #f3f4f8;
+        color: #1f2937 !important;
+        transform: translateX(3px);
+    }
+
+    .mail-sidebar-item.active-mail {
+        background-color: rgba(117, 113, 249, 0.12);
+        color: #7571f9 !important;
+        font-weight: 600;
+    }
+
+    .mail-sidebar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .mail-sidebar-icon {
+        width: 20px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .mail-badge {
+        border-radius: 12px;
+        padding: 3px 9px;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .mail-badge-primary {
+        background-color: rgba(117, 113, 249, 0.16);
+        color: #7571f9;
+    }
+
+    .mail-badge-danger {
+        background-color: rgba(255, 94, 94, 0.15);
+        color: #ff5e5e;
+    }
+
+    .mail-badge-info {
+        background-color: rgba(77, 124, 255, 0.15);
+        color: #4d7cff;
+    }
+
+    .mail-sidebar-divider {
+        border-top: 1px solid #edf0f5;
+        margin: 18px 0 12px;
+    }
+
+    .email-left-box h5 {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        color: #9ca3af;
+        font-weight: 700;
+        margin-top: 8px !important;
+        margin-bottom: 10px !important;
+        padding-left: 12px;
+    }
+
+    .mail-category-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+</style>
+
+<div class="mail-list mail-sidebar-list mt-4">
+    <a href="/AdminContact/Inbox/" class="list-group-item border-0 mail-sidebar-item @(currentAction == "Inbox" || currentAction == "MessageDetailsByInbox" ? "active-mail" : "")">
+        <span class="mail-sidebar-left">
+            <i class="fa fa-inbox mail-sidebar-icon text-primary"></i>
+            <span>Gelen Kutusu</span>
+        </span>
+        <span class="mail-badge mail-badge-primary">@(ViewBag.ContactCount ?? 0)</span>
+    </a>
+
+    <a href="/AdminContact/Sendbox/" class="list-group-item border-0 mail-sidebar-item @(currentAction == "Sendbox" || currentAction == "MessageDetailsBySendbox" ? "active-mail" : "")">
+        <span class="mail-sidebar-left">
+            <i class="fa fa-paper-plane mail-sidebar-icon text-info"></i>
+            <span>Giden Kutusu</span>
+        </span>
+        <span class="mail-badge mail-badge-info">@(ViewBag.SendMessageCount ?? 0)</span>
+    </a>
+
+    <a href="#" class="list-group-item border-0 mail-sidebar-item">
+        <span class="mail-sidebar-left">
+            <i class="fa fa-star mail-sidebar-icon text-warning"></i>
+            <span>Önemli</span>
+        </span>
+    </a>
+
+    <a href="#" class="list-group-item border-0 mail-sidebar-item">
+        <span class="mail-sidebar-left">
+            <i class="mdi mdi-file-document-box mail-sidebar-icon text-secondary"></i>
+            <span>Taslaklar</span>
+        </span>
+    </a>
+
+    <a href="#" class="list-group-item border-0 mail-sidebar-item">
+        <span class="mail-sidebar-left">
+            <i class="fa fa-trash mail-sidebar-icon text-danger"></i>
+            <span>Çöp Kutusu</span>
+        </span>
+    </a>
 </div>
+
+<div class="mail-sidebar-divider"></div>

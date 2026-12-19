@@ -27,6 +27,11 @@ namespace HotelProject.BusinessLayer.Concrete
            return _sendmessageDal.GetByID(id);
         }
 
+        public int TGetSendMessageCount()
+        {
+            return _sendmessageDal.GetSendMessageCount();
+        }
+
         public List<SendMessage> TGetList()
         {
             return _sendmessageDal.GetList();

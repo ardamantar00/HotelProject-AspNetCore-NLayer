@@ -34,7 +34,7 @@ namespace HotelProject.WebAPI.Controllers
             _contactService.TUpdate(contact);
             return Ok();
         }
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public IActionResult DeleteContact(int id)
         {
             var values = _contactService.TGetByID(id);
@@ -49,6 +49,11 @@ namespace HotelProject.WebAPI.Controllers
             var values = _contactService.TGetByID(id);
             if (values == null) return NotFound();
             return Ok(values);
+        }
+        [HttpGet("GetContactCount")]
+        public IActionResult GetContactCount()
+        {
+            return Ok(_contactService.TGetContactCount());
         }
     }
 }

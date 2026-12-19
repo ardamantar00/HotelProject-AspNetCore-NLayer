@@ -7,7 +7,9 @@
     <div class="card">
         <div class="card-body">
             <div class="email-left-box">
-                <a href="email-compose.html" class="btn btn-primary btn-block">Yeni mail oluştur</a>
+                <a href="/AdminContact/AddSendMessage/" class="btn btn-primary btn-block">
+                    <i class="fa fa-pencil-square-o mr-2"></i>Yeni Mesaj Oluştur
+                </a>
                 <partial name="~/Views/AdminContact/SidebarAdminContactPartial.cshtml" />
                 <h5 class="mt-5 m-b-10">Kategoriler</h5>
                 <partial name="~/Views/AdminContact/SidebarAdminContactCategoriesPartial.cshtml" />
@@ -19,11 +21,11 @@
                             Gelen Mesajlar <span class="caret m-l-5"></span>
                         </button>
                         <div class="dropdown-menu">
-                            <span class="dropdown-header">More Option :</span>
+                            <span class="dropdown-header">Diğer Seçenekler :</span>
                             <a href="javascript: void(0);" class="dropdown-item">Okunmamışlar</a>
-                            <a href="javascript: void(0);" class="dropdown-item">Görevlere ekle</a>
+                            <a href="javascript: void(0);" class="dropdown-item">Görevlere Ekle</a>
                             <a href="javascript: void(0);" class="dropdown-item">Yıldızla</a>
-                            <a href="javascript: void(0);" class="dropdown-item">Sessiz</a>
+                            <a href="javascript: void(0);" class="dropdown-item">Sessize Al</a>
                         </div>
                     </div>
                 </div>
@@ -31,11 +33,11 @@
                     @foreach (var item in Model)
                     {
                         <div class="message">
-                            <a href="email-read.html">
+                            <a href="/AdminContact/MessageDetailsByInbox/@item.ContactID">
                                 <div class="col-mail col-mail-1">
                                     <div class="email-checkbox">
-                                        <input type="checkbox" id="chk2">
-                                        <label class="toggle" for="chk2"></label>
+                                        <input type="checkbox" id="chk_@item.ContactID">
+                                        <label class="toggle" for="chk_@item.ContactID"></label>
                                     </div><span class="star-toggle ti-star"></span>
                                 </div>
                                 <div class="col-mail col-mail-2">
