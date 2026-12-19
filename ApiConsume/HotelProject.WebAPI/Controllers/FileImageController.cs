@@ -11,7 +11,7 @@ namespace HotelProject.WebAPI.Controllers
     public class FileImageController : ControllerBase
     {
         [HttpPost]
-        public async Task<IActionResult> UploadImage([FromForm] IFormFile file)
+        public async Task<IActionResult> UploadImage(IFormFile file)
         {
             if (file == null || file.Length == 0)
             {
