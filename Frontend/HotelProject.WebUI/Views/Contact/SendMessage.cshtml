@@ -50,6 +50,14 @@
                                             <label for="subject">Konu</label>
                                         </div>
                                     </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <select class="form-select" asp-for="MessageCategoryID" asp-items="ViewBag.Categories" required>
+                                        <option value="">Kategori Seçiniz</option>
+                                    </select>
+                                    <label for="MessageCategoryID">Kategori</label>
+                                </div>
+                            </div>
                                     <div class="col-12">
                                         <div class="form-floating">
                                             <textarea class="form-control" placeholder="Mesajınızı buraya yazın" id="message" asp-for="Message" style="height: 150px" required></textarea>

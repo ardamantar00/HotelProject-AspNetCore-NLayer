@@ -4,6 +4,7 @@ using HotelProject.WebUI.Dtos.AboutDto;
 using HotelProject.WebUI.Dtos.BookingDto;
 using HotelProject.WebUI.Dtos.GuestDto;
 using HotelProject.WebUI.Dtos.LoginDto;
+using HotelProject.WebUI.Dtos.MessageCategoryDto;
 using HotelProject.WebUI.Dtos.NewsletterDto;
 using HotelProject.WebUI.Dtos.RegisterDto;
 using HotelProject.WebUI.Dtos.Room;
@@ -39,6 +40,9 @@ namespace HotelProject.WebUI.Mapping
             CreateMap<ResultGuestDto, Guest>().ReverseMap();
             CreateMap<CreateGuestDto, Guest>().ReverseMap();
             CreateMap<UpdateGuestDto, Guest>().ReverseMap();
+            CreateMap<ResultMessageCategoryDto, MessageCategory>().ReverseMap();
+            CreateMap<CreateMessageCategoryDto, MessageCategory>().ReverseMap();
+            CreateMap<UpdateMessageCategoryDto, MessageCategory>().ReverseMap();
 
         }
     }

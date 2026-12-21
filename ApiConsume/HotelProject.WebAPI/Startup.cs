@@ -62,6 +62,9 @@ namespace HotelProject.WebAPI
             services.AddScoped<ISendMessageDal, EfSendMessageDal>();
             services.AddScoped<ISendMessageService, SendMessageManager>();
 
+            services.AddScoped<IMessageCategoryDal, EfMessageCategoryDal>();
+            services.AddScoped<IMessageCategoryService, MessageCategoryManager>();
+
             services.AddAutoMapper(cfg => { }, typeof(AutoMapperConfig));
             ;
             services.AddCors(opt =>
