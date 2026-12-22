@@ -1,19 +1,19 @@
 ﻿using HotelProject.BusinessLayer.Abstract;
 using HotelProject.DataAccessLayer.Abstract;
 using HotelProject.EntityLayer.Concrete;
-using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace HotelProject.BusinessLayer.Concrete
 {
     public class WorkLocationManager : IWorkLocationService
     {
         private readonly IWorkLocationDal _workLocationDal;
+
         public WorkLocationManager(IWorkLocationDal workLocationDal)
         {
-             _workLocationDal = workLocationDal;
+            _workLocationDal = workLocationDal;
         }
+
         public void TDelete(WorkLocation t)
         {
             _workLocationDal.Delete(t);
@@ -36,7 +36,7 @@ namespace HotelProject.BusinessLayer.Concrete
 
         public void TUpdate(WorkLocation t)
         {
-           _workLocationDal.Update(t);
+            _workLocationDal.Update(t);
         }
     }
 }

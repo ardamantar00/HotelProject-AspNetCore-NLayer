@@ -67,6 +67,9 @@ namespace HotelProject.WebAPI
             services.AddScoped<IWorkLocationDal, EfWorkLocationDal>();
             services.AddScoped<IWorkLocationService, WorkLocationManager>();
 
+            services.AddScoped<IAppUserDal, EfAppUserDal>();
+            services.AddScoped<IAppUserService, AppUserManager>();
+
             services.AddAutoMapper(cfg => { }, typeof(AutoMapperConfig));
             ;
             services.AddCors(opt =>
