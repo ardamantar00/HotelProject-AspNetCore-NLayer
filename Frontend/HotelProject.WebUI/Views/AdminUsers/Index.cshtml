@@ -1,0 +1,54 @@
+﻿@model List<AppUser>
+@{
+    ViewData["Title"] = "Kullanıcılar";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title mb-4">Kullanıcı Listesi</h4>
+            <div class="active-member">
+                <div class="table-responsive">
+                    <table class="table table-xs mb-0">
+                        <thead>
+                            <tr>
+                                <th>Kullanıcı Resim</th>
+                                <th>Ad Soyad</th>
+                                <th>Kullanıcı Adı</th>
+                                <th>E-Posta</th>
+                                <th>Durum</th>
+                                <th>Şehir</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><img src="~/adminweb/images/avatar/1.jpg" class="rounded-circle mr-3" alt=""></td>
+                                    <td>@item.Name @item.Surname</td>
+                                    <td>@item.UserName</td>
+                                    <td>@item.Email</td>
+                                    
+                                    
+                                    @if (item.LockoutEnd != null && item.LockoutEnd > DateTimeOffset.Now)
+                                    {
+                                        <td><i class="fa fa-circle-o text-danger mr-2"></i> Pasif</td>
+                                    }
+                                    else
+                                    {
+                                        <td><i class="fa fa-circle-o text-success mr-2"></i> Aktif</td>
+                                    }
+                                    <td>@item.City</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="mt-4">
+                <a href="/Register/Index/" class="btn btn-primary">Yeni Kullanıcı Kaydı</a>
+            </div>
+        </div>
+    </div>
+</div>

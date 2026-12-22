@@ -64,6 +64,8 @@ namespace HotelProject.WebAPI
 
             services.AddScoped<IMessageCategoryDal, EfMessageCategoryDal>();
             services.AddScoped<IMessageCategoryService, MessageCategoryManager>();
+            services.AddScoped<IWorkLocationDal, EfWorkLocationDal>();
+            services.AddScoped<IWorkLocationService, WorkLocationManager>();
 
             services.AddAutoMapper(cfg => { }, typeof(AutoMapperConfig));
             ;

@@ -1,0 +1,41 @@
+﻿@model List<ResultWorkLocationDto>
+@{
+    ViewData["Title"] = "Otel Lokasyonları";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+    int count = 0;
+}
+
+<div class="card-title">
+    <h4>Otel Lokasyonları</h4>
+</div>
+<div class="table-responsive">
+    <table class="table table-hover verticle-middle">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Lokasyon Adı</th>
+                <th scope="col">Şehir</th>
+                <th scope="col">Güncelle</th>
+                <th scope="col">Sil</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                count++;
+                <tr>
+                    <th>@count</th>
+                    <td>@item.WorkLocationName</td>
+                    <td>@item.WorkLocationCity</td>
+                    <td>
+                        <a asp-controller="AdminWorkLocation" asp-action="UpdateWorkLocation" asp-route-id="@item.WorkLocationID" class="btn btn-outline-info btn-sm">Güncelle</a>
+                    </td>
+                    <td>
+                        <a asp-controller="AdminWorkLocation" asp-action="DeleteWorkLocation" asp-route-id="@item.WorkLocationID" class="btn btn-outline-danger btn-sm">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-controller="AdminWorkLocation" asp-action="AddWorkLocation" class="btn mb-1 btn-rounded btn-outline-info">Yeni Lokasyon Girişi</a>
+</div>

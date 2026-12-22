@@ -1,0 +1,20 @@
+@model CreateWorkLocationDto
+@{
+    ViewData["Title"] = "Yeni Lokasyon Ekle";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<h4>Yeni Lokasyon Ekle</h4>
+
+<form method="post" asp-controller="AdminWorkLocation" asp-action="AddWorkLocation">
+    <label>Lokasyon Adı</label>
+    <input type="text" asp-for="WorkLocationName" class="form-control" required />
+    <br />
+
+    <label>Şehir</label>
+    <input type="text" asp-for="WorkLocationCity" class="form-control" required />
+    <br />
+
+    <button type="submit" class="btn mt-2 btn-outline-success">Lokasyon Ekle</button>
+    <a asp-controller="AdminWorkLocation" asp-action="Index" class="btn mt-2 btn-outline-secondary">İptal</a>
+</form>

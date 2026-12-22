@@ -1,30 +1,45 @@
-﻿
-@model List<ResultServiceDto>
+﻿@model List<ResultServiceDto>
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Hizmetler";
     Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+    int count = 0;
 }
-<table class="table table-bordered">
-    <tr>
-        <th>#</th>
-        <th>Hizmet Adı</th>
-        <th>Hizmet İcon</th>
-        <th>Hizmet Açıklama</th>
-        <th>Güncelle</th>
-        <th>Detaylar</th>
-    </tr>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>@item.ServiceID</td>
-            <td>@item.Title</td>
-            <td>@item.ServiceIcon</td>
-            <td>@item.Description</td>
-            <td><a asp-action="DeleteService" asp-controller="Service" asp-route-id="@item.ServiceID" class="btn btn-danger">Sil</a></td>
-            <td><a asp-action="UpdateService" asp-controller="Service" asp-route-id="@item.ServiceID" class="btn btn-success">Güncelle</a></td>
-            <td><a href="#" class="btn btn-dark">Detaylar</a></td>
-        </tr>
-    }
-</table>
-<a asp-action="AddService" class="btn mb-1 btn-rounded btn-outline-info">Yeni hizmet Girişi</a>   
+<div class="card-title">
+    <h4>Hizmetler</h4>
+</div>
+<div class="table-responsive">
+    <table class="table table-hover verticle-middle">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">İkon</th>
+                <th scope="col">Hizmet Adı</th>
+                <th scope="col">Açıklama</th>
+                <th scope="col">Güncelle</th>
+                <th scope="col">Sil</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                count++;
+                <tr>
+                    <th>@count</th>
+                    <td>
+                        <i class="@item.ServiceIcon text-primary" style="font-size: 20px;" title="@item.ServiceIcon"></i>
+                    </td>
+                    <td><strong>@item.Title</strong></td>
+                    <td>@item.Description</td>
+                    <td>
+                        <a asp-action="UpdateService" asp-controller="Service" asp-route-id="@item.ServiceID" class="btn btn-outline-info btn-sm">Güncelle</a>
+                    </td>
+                    <td>
+                        <a asp-action="DeleteService" asp-controller="Service" asp-route-id="@item.ServiceID" class="btn btn-outline-danger btn-sm">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="AddService" asp-controller="Service" class="btn mb-1 btn-rounded btn-outline-info">Yeni Hizmet Girişi</a>
+</div>
